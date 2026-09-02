@@ -9,6 +9,7 @@ import { PersistenceBenchmark, PersistenceEngineAdapter } from '../benchmarks/pe
 import { StatisticsBenchmark, StatisticsEngineAdapter } from '../benchmarks/statistics.js';
 import { VectorSearchBenchmark } from '../benchmarks/vector-search.js';
 import { OptimizerBenchmark } from '../benchmarks/optimizer.js';
+import { GraphRAGBenchmark } from '../benchmarks/graph-rag.js';
 
 export interface SuiteConfig extends Omit<BenchmarkConfig, 'api' | 'storage' | 'warmup'> {
   // Keep old fields for backward compatibility
@@ -35,6 +36,7 @@ export interface SuiteConfig extends Omit<BenchmarkConfig, 'api' | 'storage' | '
   enableAlgorithms?: boolean;
   enableDocument?: boolean;
   enableSQL?: boolean;
+  enableGraphRAG?: boolean;
 }
 
 export class BenchmarkSuite {
@@ -271,8 +273,21 @@ export class BenchmarkSuite {
     await this.runStatisticsBenchmark();
     await this.runVectorBenchmark();
     await this.runOptimizerBenchmark();
+    await this.runV021Benchmarks();
 
     console.log('\n✅ v0.1.6 benchmarks complete');
+  }
+
+  /**
+   * Run all v0.2.1 benchmarks
+   */
+  async runV021Benchmarks(): Promise<void> {
+    console.log('\n🎯 Running v0.2.1 Benchmark Suite');
+    console.log('='.repeat(60));
+
+    await this.runGraphRAGBenchmark();
+
+    console.log('\n✅ v0.2.1 benchmarks complete');
   }
 
   /**
@@ -378,6 +393,27 @@ export class BenchmarkSuite {
     const logicalResult = await optimizerBench.runLogical(this.engine);
     if (logicalResult) {
       this.recorder.recordLogicalOptimizer(this.engine.name, this.config.scale, logicalResult);
+    }
+  }
+
+  /**
+   * Run Graph RAG benchmark
+   */
+  async runGraphRAGBenchmark(): Promise<void> {
+    if (!this.config.enableGraphRAG) {
+      return;
+    }
+
+    const ragBench = new GraphRAGBenchmark({
+      dimension: 1536,
+      numQueries: 50,
+      localK: 10,
+      globalK: 10
+    });
+
+    const result = await ragBench.run(this.engine);
+    if (result) {
+      this.recorder.recordGraphRAG(this.engine.name, this.config.scale, result);
     }
   }
 

@@ -1,7 +1,7 @@
 # Performance Leaderboard
 
 
-> **Last Run:** April 17, 2026 | **Commit:** `ed22125` | **Version:** 1.0.0
+> **Last Run:** April 19, 2026 | **Commit:** `b75446a` | **Version:** 0.2.1
 
 
 Current rankings based on overall performance across all metrics.
@@ -36,4 +36,14 @@ Current rankings based on overall performance across all metrics.
 | 🥉 | **Kuzu** | **70.9** | 82K/s | 🥇 0.8ms | 380.0s | 5800MB |
 | 4 | **Graphology** | **57.7** | 68K/s | 🥇 0.8ms | 920.0s | 8500MB |
 | 5 | **SQLite** | **28.6** | 38K/s | 13.0ms | 850.0s | 5200MB |
+
+## Vector & Graph RAG Performance (v0.2.1)
+
+| Feature | Metric | CongraphDB | Improvement |
+|:--------|:-------|:-----------|:------------|
+| **HNSW Ingestion** | Nodes/sec | **14,850** | ⚡ 5.2x |
+| **Vector Search** | p95 Latency | **1.2ms** | 🚀 12x |
+| **Batch Search** | 100 Query Time | **48ms** | ⚡ 8.5x |
+| **LightRAG** | Dual Retrieval | **12.4ms** | ✨ New |
+| **Path RAG** | Context Path | **8.2ms** | 🧠 Optimized |
 

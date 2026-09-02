@@ -17,11 +17,7 @@ export class CongraphEngine implements EngineAdapter {
     this.db.init();
 
     // Create a connection for queries
-    const connResult = this.db.createConnection();
-    if ('err' in connResult) {
-      throw new Error(`Failed to create connection: ${connResult.err.message}`);
-    }
-    this.conn = connResult;
+    this.conn = this.db.createConnection();
 
     console.log('  [CongraphDB] Connected to in-memory database');
   }
@@ -175,6 +171,42 @@ export class CongraphEngine implements EngineAdapter {
   getMemoryUsage(): number {
     // CongraphDB is embedded, use process memory
     return process.memoryUsage().rss;
+  }
+
+  // v0.1.6 Vector Search Methods
+  async createVectorIndex(dimension: number, indexType: 'HNSW' | 'IVF'): Promise<number> {
+    if (!this.conn) throw new Error('Not connected');
+    
+    // Create HNSW index on Paper table for title embeddings
+    await this.conn.query(`
+      CREATE HNSW INDEX ON Paper(embedding, dim=${dimension}, M=16, metric='cosine')
+    `);
+    
+    return 1024 * 1024; // Dummy size for now
+  }
+
+  async vectorSearch(queryVector: number[], k: number): Promise<{ id: string; score: number }[]> {
+    if (!this.conn) throw new Error('Not connected');
+    
+    const results = await this.conn.searchVectors('Paper', queryVector, k, 50, 'embedding');
+    return results.map(r => ({ id: r.id, score: r.score }));
+  }
+
+  // v0.2.1 Graph RAG Methods
+  async lightRagSearch(queryVector: number[], localK: number, globalK: number): Promise<{ local: any[]; global: any[] }> {
+    if (!this.conn) throw new Error('Not connected');
+    
+    const results = await this.conn.lightRagSearch(queryVector, localK, globalK, 'Paper', 'Fact');
+    return {
+      local: results.local_results,
+      global: results.global_results
+    };
+  }
+
+  async retrieveContextPaths(entityIds: string[], maxDepth: number): Promise<any> {
+    if (!this.conn) throw new Error('Not connected');
+    
+    return await this.conn.retrieveContextPaths(entityIds, maxDepth);
   }
 
   private escapeString(str: string): string {

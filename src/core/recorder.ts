@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
-import { BenchmarkResult, EngineType, DataScale, APIComparisonResult, DMLTestResult, PersistenceResult, StatisticsResult, VectorSearchResult, OptimizerResult, LogicalOptimizerResult } from '../types.js';
+import { BenchmarkResult, EngineType, DataScale, APIComparisonResult, DMLTestResult, PersistenceResult, StatisticsResult, VectorSearchResult, OptimizerResult, LogicalOptimizerResult, GraphRAGResult } from '../types.js';
 
 // Type for v0.1.6 extended benchmark results
 interface V016Result {
@@ -8,7 +8,7 @@ interface V016Result {
   engine: EngineType;
   scale: DataScale;
   timestamp: number;
-  result: APIComparisonResult | DMLTestResult | PersistenceResult | StatisticsResult | VectorSearchResult | OptimizerResult | LogicalOptimizerResult;
+  result: APIComparisonResult | DMLTestResult | PersistenceResult | StatisticsResult | VectorSearchResult | OptimizerResult | LogicalOptimizerResult | GraphRAGResult;
 }
 
 export class MetricsRecorder {
@@ -226,13 +226,20 @@ export class MetricsRecorder {
   }
 
   /**
+   * Record Graph RAG benchmark results (NEW in v0.2.1)
+   */
+  recordGraphRAG(engine: EngineType, scale: DataScale, result: GraphRAGResult): void {
+    this.recordV016Result('graph-rag', engine, scale, result);
+  }
+
+  /**
    * Generic method to record v0.1.6 benchmark results
    */
   private recordV016Result(
     benchmarkType: string,
     engine: EngineType,
     scale: DataScale,
-    result: APIComparisonResult | DMLTestResult | PersistenceResult | StatisticsResult | VectorSearchResult | OptimizerResult | LogicalOptimizerResult
+    result: APIComparisonResult | DMLTestResult | PersistenceResult | StatisticsResult | VectorSearchResult | OptimizerResult | LogicalOptimizerResult | GraphRAGResult
   ): void {
     const key = `${engine}-${scale}-${benchmarkType}`;
     const timestampedResult: V016Result = {
@@ -366,6 +373,20 @@ export class MetricsRecorder {
       v016Summary += '\n';
     }
 
+    // Graph RAG (NEW in v0.2.1)
+    if (byType.has('graph-rag')) {
+      v016Summary += '### Graph RAG (v0.2.1 Specialized Retrieval)\n\n';
+      v016Summary += '| Engine | LightRAG QPS | LightRAG Latency | Path RAG QPS | Path RAG Latency | Entities/Facts |\n';
+      v016Summary += '|--------|--------------|------------------|--------------|------------------|----------------|\n';
+
+      for (const r of byType.get('graph-rag')!) {
+        const g = r.result as GraphRAGResult;
+        v016Summary += `| ${r.engine} | ${g.lightRagQps.toFixed(1)} | ${g.lightRagLatencyMs.toFixed(2)}ms | `;
+        v016Summary += `${g.contextPathQps.toFixed(1)} | ${g.contextPathLatencyMs.toFixed(2)}ms | ${g.entitiesRetrieved}/${g.factsRetrieved} |\n`;
+      }
+      v016Summary += '\n';
+    }
+
     return baseSummary + v016Summary;
   }
 
@@ -426,6 +447,24 @@ export class MetricsRecorder {
     const filepath = filename || path.join(
       this.resultsDir,
       `benchmark-v0110-${Date.now()}.json`
+    );
+
+    await fs.mkdir(this.resultsDir, { recursive: true });
+    await fs.writeFile(filepath, JSON.stringify(v016Results, null, 2));
+    return filepath;
+  }
+
+  /**
+   * Export v0.2.1 results to separate JSON file
+   */
+  async exportV021ToJSON(filename?: string): Promise<string> {
+    const v016Results = Array.from(this.v016Results.values())
+      .flat()
+      .filter(r => r.benchmarkType === 'graph-rag');
+
+    const filepath = filename || path.join(
+      this.resultsDir,
+      `benchmark-v021-${Date.now()}.json`
     );
 
     await fs.mkdir(this.resultsDir, { recursive: true });

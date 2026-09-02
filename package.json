@@ -1,7 +1,7 @@
 {
   "name": "congraphdb-benchmark",
-  "version": "0.1.13",
-  "description": "Performance benchmark suite for CongraphDB v0.1.13 vs industry-standard graph databases",
+  "version": "0.2.1",
+  "description": "Performance benchmark suite for CongraphDB v0.2.1 vs industry-standard graph databases",
   "main": "dist/index.js",
   "type": "module",
   "scripts": {
@@ -17,6 +17,8 @@
     "benchmark:statistics": "npm run build && node dist/cli.js run --v0113 --benchmarks statistics",
     "benchmark:vector": "npm run build && node dist/cli.js run --v0113 --benchmarks vector",
     "benchmark:optimizer": "npm run build && node dist/cli.js run --v0113 --benchmarks optimizer",
+    "benchmark:v021": "npm run build && node dist/cli.js run --v021",
+    "benchmark:rag": "npm run build && node dist/cli.js run --v021 --v021-benchmarks graph-rag",
     "clean": "rm -rf dist results/*.json results/*.csv",
     "docs:generate": "node scripts/generate-results.js",
     "docs:build": "npm run docs:generate && node scripts/copy-data.js && mkdocs build",
@@ -41,7 +43,7 @@
     "@ladybugdb/core": "^0.15.3",
     "chalk": "^5.6.2",
     "commander": "^12.1.0",
-    "congraphdb": "^0.1.13",
+    "congraphdb": "^0.2.1",
     "dotenv": "^16.4.7",
     "graphology": "^0.25.4",
     "graphology-metrics": "^2.2.0",

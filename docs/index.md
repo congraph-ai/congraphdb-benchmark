@@ -8,8 +8,10 @@ This benchmark suite evaluates graph database performance across key dimensions:
 
 | Benchmark | Description |
 |-----------|-------------|
-| **Ingestion** | Time to bulk-import graph data |
+| **Ingestion** | Time to bulk-import graph and vector data |
 | **Traversal** | Query performance for graph walks |
+| **Vector Search** | Latency and recall for HNSW similarity search |
+| **Graph RAG** | Performance of fact/entity retrieval workflows |
 | **PageRank** | Iterative algorithm execution |
 | **Memory** | Memory efficiency and footprint |
 

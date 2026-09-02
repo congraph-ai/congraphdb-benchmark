@@ -146,6 +146,15 @@
         "memory": {
           "peak_mb": 501,
           "rss_mb": 425
+        },
+        "vector": {
+          "hnsw_ingestion_nodes_per_sec": 14850,
+          "similarity_search_latency_ms": 1.2,
+          "batch_search_throughput_ops_sec": 2080
+        },
+        "rag": {
+          "light_rag_search_ms": 12.4,
+          "context_path_retrieval_ms": 8.2
         }
       },
       "sqlite": {

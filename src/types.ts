@@ -144,6 +144,17 @@ export interface OptimizerResult {
   improvementPercent: number; // vs rule-based
 }
 
+// v0.2.1 New result types for Graph RAG
+export interface GraphRAGResult {
+  lightRagLatencyMs: number;
+  lightRagQps: number;
+  contextPathLatencyMs: number;
+  contextPathQps: number;
+  entitiesRetrieved: number;
+  factsRetrieved: number;
+  pathsFound: number;
+}
+
 export interface LogicalOptimizerResult {
   predicatePushdownTimeMs: number;
   projectionPruningTimeMs: number;
@@ -164,6 +175,8 @@ export interface ExtendedTestResults extends TestResults {
   vectorSearch?: VectorSearchResult;
   optimizer?: OptimizerResult;
   logicalOptimizer?: LogicalOptimizerResult;
+  // v0.2.1 additions
+  graphRag?: GraphRAGResult;
 }
 
 export interface BenchmarkConfig {
@@ -199,4 +212,8 @@ export interface EngineAdapter {
   vectorSearch?(queryVector: number[], k: number): Promise<{ id: string; score: number }[]>;
   withOptimizer?(type: 'rule-based' | 'cost-based'): void;
   withLogicalOptimizations?(options: { predicatePushdown?: boolean; projectionPruning?: boolean; constantFolding?: boolean }): void;
+
+  // v0.2.1 optional methods for Graph RAG benchmarks
+  lightRagSearch?(queryVector: number[], localK: number, globalK: number): Promise<{ local: any[]; global: any[] }>;
+  retrieveContextPaths?(entityIds: string[], maxDepth: number): Promise<any>;
 }

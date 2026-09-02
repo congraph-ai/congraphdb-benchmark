@@ -28,7 +28,7 @@ const program = new Command();
 program
   .name('congraphdb-benchmark')
   .description('Performance benchmark suite for CongraphDB')
-  .version('1.0.0');
+  .version('0.2.1');
 
 program
   .command('run')
@@ -48,6 +48,9 @@ program
   // v0.1.13 options
   .option('--v0113', 'Enable v0.1.10 benchmarks (Document API, SQL DDL, Algorithms)', false)
   .option('--v0113-benchmarks <benchmarks>', 'Comma-separated list of v0.1.10 benchmarks: document,sql,algorithms', 'all')
+  // v0.2.1 options
+  .option('--v021', 'Enable v0.2.1 benchmarks (Graph RAG)', false)
+  .option('--v021-benchmarks <benchmarks>', 'Comma-separated list of v0.2.1 benchmarks: graph-rag', 'all')
   .action(async (options) => {
     await runBenchmarks(options);
   });
@@ -73,7 +76,9 @@ async function runBenchmarks(options: any) {
     v018: enableV018,
     'v018-benchmarks': v018Benchmarks,
     v0113: enableV0113,
-    'v0113-benchmarks': v0113Benchmarks
+    'v0113-benchmarks': v0113Benchmarks,
+    v021: enableV021,
+    'v021-benchmarks': v021Benchmarks
   } = options;
 
   // Validate scale
@@ -109,7 +114,10 @@ async function runBenchmarks(options: any) {
   // Parse v0.1.13 benchmarks
   const enabledV0113Benchmarks = parseV0113Benchmarks(v0113Benchmarks, enableV0113);
 
-  console.log('🔬 CongraphDB Benchmark Suite v0.1.13');
+  // Parse v0.2.1 benchmarks
+  const enabledV021Benchmarks = parseV021Benchmarks(v021Benchmarks, enableV021);
+
+  console.log('🔬 CongraphDB Benchmark Suite v0.2.1');
   console.log('='.repeat(50));
   console.log(`Scale: ${scale.toUpperCase()}`);
   console.log(`API: ${api.toUpperCase()}`);
@@ -124,6 +132,9 @@ async function runBenchmarks(options: any) {
   }
   if (enableV0113) {
     console.log(`\n🎯 v0.1.13 Benchmarks: ${enabledV0113Benchmarks.join(', ')}`);
+  }
+  if (enableV021) {
+    console.log(`\n🎯 v0.2.1 Benchmarks: ${enabledV021Benchmarks.join(', ')}`);
   }
   console.log('');
 
@@ -161,6 +172,8 @@ async function runBenchmarks(options: any) {
     // v0.1.13 benchmarks
     enableDocument: enabledV0113Benchmarks.includes('document'),
     enableSQL: enabledV0113Benchmarks.includes('sql'),
+    // v0.2.1 benchmarks
+    enableGraphRAG: enabledV021Benchmarks.includes('graph-rag'),
   };
 
   // Run benchmarks for each engine
@@ -185,6 +198,11 @@ async function runBenchmarks(options: any) {
       // Run v0.1.10 benchmarks if enabled
       if (enableV0113) {
         await suite.runV0110Benchmarks();
+      }
+
+      // Run v0.2.1 benchmarks if enabled
+      if (enableV021) {
+        await suite.runV021Benchmarks();
       }
     } catch (error: any) {
       if (error?.code === 'ERR_MODULE_NOT_FOUND' || error?.message?.includes('bindings')) {
@@ -232,7 +250,13 @@ async function runBenchmarks(options: any) {
       console.log(`   v0.1.10 JSON: ${v0113JsonPath}`);
     }
 
-    console.log('\n' + (enableV016 || enableV018 || enableV0113 ? recorder.generateExtendedSummary() : recorder.generateSummary()));
+    // Export v0.2.1 results if enabled
+    if (enableV021) {
+      const v021JsonPath = await recorder.exportV021ToJSON();
+      console.log(`   v0.2.1 JSON: ${v021JsonPath}`);
+    }
+
+    console.log('\n' + (enableV016 || enableV018 || enableV0113 || enableV021 ? recorder.generateExtendedSummary() : recorder.generateSummary()));
   } catch (error) {
     console.error('❌ Error exporting results:', error);
   }
@@ -301,6 +325,19 @@ function parseV0113Benchmarks(benchmarks: string, enableV0113: boolean): string[
   if (!enableV0113) return [];
 
   const validBenchmarks = ['document', 'sql', 'algorithms'];
+
+  if (benchmarks === 'all') {
+    return validBenchmarks;
+  }
+
+  const requested = benchmarks.split(',').map((b: string) => b.trim().toLowerCase());
+  return requested.filter((b: string) => validBenchmarks.includes(b));
+}
+
+function parseV021Benchmarks(benchmarks: string, enableV021: boolean): string[] {
+  if (!enableV021) return [];
+
+  const validBenchmarks = ['graph-rag'];
 
   if (benchmarks === 'all') {
     return validBenchmarks;
