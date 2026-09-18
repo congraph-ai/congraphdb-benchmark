@@ -1,5 +1,6 @@
 import { Database, Connection } from 'congraphdb';
 import { EngineAdapter, Node, Edge } from '../types.js';
+import { errorMessageOf } from '../utils/napi-helpers.js';
 
 /**
  * CongraphDB Engine Adapter
@@ -123,7 +124,7 @@ export class CongraphEngine implements EngineAdapter {
     `);
 
     if ('err' in result) {
-      throw new Error(`Query failed: ${result.err.message}`);
+      throw new Error(`Query failed: ${errorMessageOf(result)}`);
     }
 
     const rows = await result.getAll();
@@ -189,7 +190,7 @@ export class CongraphEngine implements EngineAdapter {
     if (!this.conn) throw new Error('Not connected');
     
     const results = await this.conn.searchVectors('Paper', queryVector, k, 50, 'embedding');
-    return results.map(r => ({ id: r.id, score: r.score }));
+    return results.map(r => ({ id: String(r.nodeId), score: r.distance }));
   }
 
   // v0.2.1 Graph RAG Methods
@@ -198,8 +199,8 @@ export class CongraphEngine implements EngineAdapter {
     
     const results = await this.conn.lightRagSearch(queryVector, localK, globalK, 'Paper', 'Fact');
     return {
-      local: results.local_results,
-      global: results.global_results
+      local: results.localResults,
+      global: results.globalResults
     };
   }
 

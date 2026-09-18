@@ -5,7 +5,12 @@
  * These helpers provide safe unwrapping and error handling.
  */
 
-import type { NapiResult } from 'congraphdb';
+/**
+ * The native addon returns values directly; older builds wrapped them in an
+ * `{ err }` union. Model that union locally so the helpers below keep their
+ * runtime guard while type-checking against the current typings.
+ */
+export type NapiResult<T> = T | { err: Error & { code?: string } };
 
 /**
  * Error thrown when a NapiResult contains an error
@@ -77,4 +82,17 @@ export function getError<T>(result: NapiResult<T>): Error | undefined {
     return result.err;
   }
   return undefined;
+}
+
+/**
+ * Read an `{ err }` payload off a value whose declared type does not include it.
+ *
+ * Current typings return values directly, so `'err' in x` narrows `err` to
+ * `unknown`. Older native builds could still hand back an error union at
+ * runtime, so callers keep the defensive check; this reads the message and
+ * code from it without widening the declared return types.
+ */
+export function errorMessageOf(value: unknown): string {
+  const err = (value as { err?: { message?: unknown } }).err;
+  return typeof err?.message === 'string' ? err.message : String(err);
 }

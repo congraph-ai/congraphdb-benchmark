@@ -1,5 +1,6 @@
 import { EngineAdapter, Node, Edge, StatisticsResult } from '../types.js';
 import { Database, Connection } from 'congraphdb';
+import { errorMessageOf } from '../utils/napi-helpers.js';
 
 /**
  * Query Statistics Benchmark
@@ -27,7 +28,7 @@ export class StatisticsBenchmark {
     this.db.init();
     const connResult = this.db.createConnection();
     if ('err' in connResult) {
-      throw new Error(`Failed to create connection: ${connResult.err.message}`);
+      throw new Error(`Failed to create connection: ${errorMessageOf(connResult)}`);
     }
     this.conn = connResult;
 
@@ -145,7 +146,7 @@ export class StatisticsBenchmark {
       for (const query of queries) {
         const result = await this.conn.query(query);
         if ('err' in result) {
-          throw new Error(`Query failed: ${result.err.message}`);
+          throw new Error(`Query failed: ${errorMessageOf(result)}`);
         }
         // Access results to ensure full execution
         const rows = await result.getAll();
@@ -199,7 +200,7 @@ export class StatisticsEngineAdapter implements EngineAdapter {
     this.db.init();
     const connResult = this.db.createConnection();
     if ('err' in connResult) {
-      throw new Error(`Failed to create connection: ${connResult.err.message}`);
+      throw new Error(`Failed to create connection: ${errorMessageOf(connResult)}`);
     }
     this.conn = connResult;
   }
@@ -284,7 +285,7 @@ export class StatisticsEngineAdapter implements EngineAdapter {
     `);
 
     if ('err' in result) {
-      throw new Error(`Query failed: ${result.err.message}`);
+      throw new Error(`Query failed: ${errorMessageOf(result)}`);
     }
 
     const rows = await result.getAll();
