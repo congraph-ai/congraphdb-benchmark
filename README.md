@@ -20,16 +20,16 @@
 
 > 💡 **Tip:** Run `npm run benchmark` to generate fresh results!
 
-| # | Engine | Ver | Scale | ⚡ Ingestion | 🔍 1-hop | 🔍 3-hop | 🔍 5-hop | 🧮 PageRank | 💾 Memory |
-|:-:|:-------|:---:|:-----:|:------------:|:--------:|:--------:|:--------:|:-----------:|:---------:|
-| 1 | **CongraphDB** | `0.2.1` | Small | 9,654/s | 0.26ms | 0.17ms | 0.20ms | 80ms | 123.39MB |
-| 2 | **FalkorDBLite (Py)** | `1.0.0` | Small | 4,740/s | 1.71ms | 1.83ms | 8.52ms | 11ms | 153.17MB |
-| 3 | **FalkorDBLite-TS** | `1.0.0` | Small | 4,697/s | 2.50ms | 2.11ms | 8.38ms | 10ms | 171.32MB |
-| 4 | **Relate** | `1.7.0` | Small | 2,224/s | 0.82ms | 2.94ms | 2.58ms | 474ms | 186.38MB |
-| 5 | **LadybugDB** | `0.15.3` | Small | 141/s | 4.04ms | 20.36ms | 47.21ms | 48ms | 218.13MB |
-| 6 | **Kùzu** | `0.5.0` | Small | 35/s | 31.49ms | 32.04ms | 4.55ms | 35ms | 199.74MB |
-| 7 | **Neo4j (Docker)** | `5.26.35` | Small | 1,029/s | 43.77ms | 34.28ms | 55.92ms | 4,622ms | 215.49MB |
-| 8 | **FalkorDB (Docker)** | `latest` | Small | 5,036/s | 1.59ms | 1.42ms | 8.52ms | 39ms | 191.16MB |
+| # | Engine | Ver | Score | Scale | ⚡ Ingestion | 🔍 1-hop | 🔍 3-hop | 🔍 5-hop | 🧮 PageRank | 💾 Memory |
+|:-:|:-------|:---:|:-----:|:-----:|:------------:|:--------:|:--------:|:--------:|:-----------:|:---------:|
+| 🥇 | **CongraphDB** | `0.2.1` | **64.2** | Small | 9,654/s | 0.26ms | 0.17ms | 0.20ms | 80ms | 123.39MB |
+| 🥈 | **FalkorDB (Docker)** | `latest` | **48.5** | Small | 5,036/s | 1.59ms | 1.42ms | 8.52ms | 39ms | 191.16MB |
+| 🥉 | **FalkorDBLite (Py)** | `1.0.0` | **46.4** | Small | 4,740/s | 1.71ms | 1.83ms | 8.52ms | 11ms | 153.17MB |
+| 4 | **Relate** | `1.7.0` | **45.2** | Small | 2,224/s | 0.82ms | 2.94ms | 2.58ms | 474ms | 186.38MB |
+| 5 | **FalkorDBLite-TS** | `1.0.0` | **42.7** | Small | 4,697/s | 2.50ms | 2.11ms | 8.38ms | 10ms | 171.32MB |
+| 6 | **LadybugDB** | `0.15.3` | **31.1** | Small | 141/s | 4.04ms | 20.36ms | 47.21ms | 48ms | 218.13MB |
+| 7 | **Kùzu** | `0.5.0` | **30.3** | Small | 35/s | 31.49ms | 32.04ms | 4.55ms | 35ms | 199.74MB |
+| 8 | **Neo4j (Docker)** | `5.26.35` | **11.5** | Small | 1,029/s | 43.77ms | 34.28ms | 55.92ms | 4,622ms | 215.49MB |
 
 ---
 
