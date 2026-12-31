@@ -144,10 +144,14 @@ function rankMetric(value, scale, metric, lowerIsBetter = false) {
 
 // Format value for display
 function formatValue(value, metric) {
-  if (metric === 'ingestion') return `${(value / 1000).toFixed(0)}K/s`;
-  if (metric === 'traversal') return `${value.toFixed(1)}ms`;
-  if (metric === 'pagerank') return `${(value / 1000).toFixed(1)}s`;
-  if (metric === 'memory') return `${value}MB`;
+  if (metric === 'ingestion') {
+    return value >= 1000 ? `${(value / 1000).toFixed(1)}K/s` : `${Math.round(value)}/s`;
+  }
+  if (metric === 'traversal') return `${value.toFixed(2)}ms`;
+  if (metric === 'pagerank') {
+    return value >= 1000 ? `${(value / 1000).toFixed(2)}s` : `${Math.round(value)}ms`;
+  }
+  if (metric === 'memory') return `${Math.round(value)}MB`;
   return value.toString();
 }
 
@@ -155,9 +159,15 @@ function formatValue(value, metric) {
 function capitalize(str) {
   const specialCases = {
     'congraphdb': 'CongraphDB',
-    'neo4j': 'Neo4j',
+    'congraph': 'CongraphDB',
+    'neo4j': 'Neo4j (Docker)',
     'sqlite': 'SQLite',
-    'kuzu': 'Kuzu',
+    'kuzu': 'Kùzu',
+    'ladybug': 'LadybugDB',
+    'relate': 'Relate',
+    'falkordb': 'FalkorDB (Docker)',
+    'falkordblite': 'FalkorDBLite (Py)',
+    'falkordblite-ts': 'FalkorDBLite-TS',
     'graphology': 'Graphology',
     'levelgraph': 'LevelGraph'
   };

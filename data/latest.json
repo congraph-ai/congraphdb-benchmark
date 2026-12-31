@@ -1,39 +1,39 @@
 {
   "meta": {
-    "version": "1.0.0",
-    "timestamp": "2026-04-17T01:49:57.814Z",
-    "commit": "ed22125c7c8da0e97ef83d7b241194e07ec6d783",
+    "version": "0.2.1",
+    "timestamp": "2026-12-31T15:39:59.134Z",
+    "commit": "b468b24a4fe02bdb09e71d2f80329afefd85e47e",
     "branch": "main",
     "run_id": "1776411957024",
     "environment": {
       "os": "win32",
       "cpu": "Unknown",
       "ram": "Unknown",
-      "node": "v24.11.1"
+      "node": "v24.23.0"
     }
   },
   "results": {
     "small": {
       "congraphdb": {
         "ingestion": {
-          "nodes_per_sec": 95181,
-          "edges_per_sec": 475906,
-          "total_time_ms": 105
+          "nodes_per_sec": 9654,
+          "edges_per_sec": 48271,
+          "total_time_ms": 1036
         },
         "traversal": {
-          "1hop": 0.7625100000002021,
-          "2hop": 0.6763600000001133,
-          "3hop": 0.6301799999999276,
-          "4hop": 0.6462500000001455,
-          "5hop": 0.6078200000001743
+          "1hop": 0.2553,
+          "2hop": 0.1739,
+          "3hop": 0.1673,
+          "4hop": 0.1645,
+          "5hop": 0.2029
         },
         "pagerank": {
-          "time_ms": 7,
-          "iterations": 10
+          "time_ms": 80,
+          "iterations": 80
         },
         "memory": {
-          "peak_mb": 133,
-          "rss_mb": 113
+          "peak_mb": 123,
+          "rss_mb": 123
         }
       },
       "sqlite": {
@@ -104,24 +104,156 @@
       },
       "ladybug": {
         "ingestion": {
-          "nodes_per_sec": 139,
-          "edges_per_sec": 697,
-          "total_time_ms": 71697
+          "nodes_per_sec": 141,
+          "edges_per_sec": 705,
+          "total_time_ms": 70922
         },
         "traversal": {
-          "1hop": 4.1786699999967825,
-          "2hop": 12.654380000004313,
-          "3hop": 25.30325999999186,
-          "4hop": 38.12803999999596,
-          "5hop": 52.684800000002724
+          "1hop": 4.04,
+          "2hop": 12.2,
+          "3hop": 20.36,
+          "4hop": 33.8,
+          "5hop": 47.21
         },
         "pagerank": {
-          "time_ms": 45,
+          "time_ms": 48,
           "iterations": 10
         },
         "memory": {
-          "peak_mb": 489,
-          "rss_mb": 416
+          "peak_mb": 218,
+          "rss_mb": 218
+        }
+      },
+      "relate": {
+        "ingestion": {
+          "nodes_per_sec": 2224,
+          "edges_per_sec": 11122,
+          "total_time_ms": 4496
+        },
+        "traversal": {
+          "1hop": 0.8248,
+          "2hop": 1.0554,
+          "3hop": 2.9406,
+          "4hop": 1.2334,
+          "5hop": 2.5777
+        },
+        "pagerank": {
+          "time_ms": 474,
+          "iterations": 474
+        },
+        "memory": {
+          "peak_mb": 186,
+          "rss_mb": 186
+        }
+      },
+      "falkordblite": {
+        "ingestion": {
+          "nodes_per_sec": 4740,
+          "edges_per_sec": 23700,
+          "total_time_ms": 2110
+        },
+        "traversal": {
+          "1hop": 1.7067,
+          "2hop": 1.4139,
+          "3hop": 1.829,
+          "4hop": 3.2432,
+          "5hop": 8.5219
+        },
+        "pagerank": {
+          "time_ms": 11,
+          "iterations": 8
+        },
+        "memory": {
+          "peak_mb": 153,
+          "rss_mb": 153
+        }
+      },
+      "falkordblite-ts": {
+        "ingestion": {
+          "nodes_per_sec": 4697,
+          "edges_per_sec": 23485,
+          "total_time_ms": 2129
+        },
+        "traversal": {
+          "1hop": 2.497,
+          "2hop": 1.6719,
+          "3hop": 2.1063,
+          "4hop": 3.3518,
+          "5hop": 8.3766
+        },
+        "pagerank": {
+          "time_ms": 10,
+          "iterations": 8
+        },
+        "memory": {
+          "peak_mb": 171,
+          "rss_mb": 171
+        }
+      },
+      "kuzu": {
+        "ingestion": {
+          "nodes_per_sec": 35,
+          "edges_per_sec": 173,
+          "total_time_ms": 288586
+        },
+        "traversal": {
+          "1hop": 31.4856,
+          "2hop": 30.9613,
+          "3hop": 32.0384,
+          "4hop": 31.0046,
+          "5hop": 4.5466
+        },
+        "pagerank": {
+          "time_ms": 35,
+          "iterations": 34
+        },
+        "memory": {
+          "peak_mb": 200,
+          "rss_mb": 200
+        }
+      },
+      "falkordb": {
+        "ingestion": {
+          "nodes_per_sec": 5036,
+          "edges_per_sec": 25181,
+          "total_time_ms": 1986
+        },
+        "traversal": {
+          "1hop": 1.5938,
+          "2hop": 1.0414,
+          "3hop": 1.415,
+          "4hop": 2.8416,
+          "5hop": 8.5248
+        },
+        "pagerank": {
+          "time_ms": 39,
+          "iterations": 39
+        },
+        "memory": {
+          "peak_mb": 191,
+          "rss_mb": 191
+        }
+      },
+      "neo4j": {
+        "ingestion": {
+          "nodes_per_sec": 1029,
+          "edges_per_sec": 5147,
+          "total_time_ms": 9714
+        },
+        "traversal": {
+          "1hop": 43.7661,
+          "2hop": 30.1083,
+          "3hop": 34.2827,
+          "4hop": 47.0739,
+          "5hop": 55.9235
+        },
+        "pagerank": {
+          "time_ms": 4622,
+          "iterations": 10
+        },
+        "memory": {
+          "peak_mb": 215,
+          "rss_mb": 215
         }
       }
     },

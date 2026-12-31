@@ -5,21 +5,31 @@
 
 // Engine colors
 const engineColors = {
-  congraphdb: '#10B981',  // Emerald green
-  neo4j: '#3B82F6',       // Blue
-  kuzu: '#F59E0B',        // Amber
-  sqlite: '#6B7280',      // Gray
-  graphology: '#8B5CF6',  // Purple
-  ladybug: '#EF4444'      // Red
+  congraphdb: '#10B981',      // Emerald green
+  neo4j: '#3B82F6',           // Blue
+  kuzu: '#F59E0B',            // Amber
+  sqlite: '#6B7280',          // Gray
+  graphology: '#8B5CF6',      // Purple
+  levelgraph: '#EC4899',      // Pink
+  ladybug: '#EF4444',         // Red
+  relate: '#06B6D4',          // Cyan
+  falkordb: '#F97316',        // Orange
+  falkordblite: '#84CC16',    // Lime
+  'falkordblite-ts': '#14B8A6' // Teal
 };
 
 const engineLabels = {
   congraphdb: 'CongraphDB',
-  neo4j: 'Neo4j',
-  kuzu: 'Kuzu',
+  neo4j: 'Neo4j (Docker)',
+  kuzu: 'Kùzu',
   sqlite: 'SQLite',
   graphology: 'Graphology',
-  ladybug: 'LadybugDB'
+  levelgraph: 'LevelGraph',
+  ladybug: 'LadybugDB',
+  relate: 'Relate',
+  falkordb: 'FalkorDB (Docker)',
+  falkordblite: 'FalkorDBLite (Py)',
+  'falkordblite-ts': 'FalkorDBLite-TS'
 };
 
 // Global chart instances

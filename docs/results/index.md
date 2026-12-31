@@ -1,7 +1,7 @@
 # Benchmark Results
 
 
-> **Last Run:** April 17, 2026 | **Commit:** `ed22125` | **Version:** 1.0.0
+> **Last Run:** December 31, 2026 | **Commit:** `b468b24` | **Version:** 0.2.1
 
 
 Detailed performance metrics comparing CongraphDB against competing graph databases.
@@ -18,11 +18,17 @@ Detailed performance metrics comparing CongraphDB against competing graph databa
 
 | Engine | Nodes/s | 3-hop | PageRank | Memory |
 |--------|-------:|-------:|-------:|-------:|
-| CongraphDB | 95,181 | 0.63 | 0.0s | 133MB |
+| CongraphDB | 9,654 | 0.167 | 0.1s | 123MB |
 | SQLite | 16,828 | 3.27 | 1.8s | 179MB |
 | LevelGraph | 3,143 | 1.033 | 0.0s | 415MB |
 | Graphology | 18,348 | 6.301 | 0.1s | 433MB |
-| Ladybug | 139 | 25.303 | 0.0s | 489MB |
+| LadybugDB | 141 | 20.36 | 0.0s | 218MB |
+| Relate | 2,224 | 2.941 | 0.5s | 186MB |
+| FalkorDBLite (Py) | 4,740 | 1.829 | 0.0s | 153MB |
+| FalkorDBLite-TS | 4,697 | 2.106 | 0.0s | 171MB |
+| Kùzu | 35 | 32.038 | 0.0s | 200MB |
+| FalkorDB (Docker) | 5,036 | 1.415 | 0.0s | 191MB |
+| Neo4j (Docker) | 1,029 | 34.283 | 4.6s | 215MB |
 
 
 ## Medium Dataset (100K nodes)
@@ -40,10 +46,10 @@ Detailed performance metrics comparing CongraphDB against competing graph databa
 | Engine | Nodes/s | 3-hop | PageRank | Memory |
 |--------|-------:|-------:|-------:|-------:|
 | CongraphDB | 110,000 | 1.1 | 168.0s | 3250MB |
-| Neo4j | 88,000 | 1.55 | 285.0s | 8200MB |
+| Neo4j (Docker) | 88,000 | 1.55 | 285.0s | 8200MB |
 | Graphology | 68,000 | 1.5 | 920.0s | 8500MB |
 | SQLite | 38,000 | 28 | 850.0s | 5200MB |
-| Kuzu | 82,000 | 1.6 | 380.0s | 5800MB |
+| Kùzu | 82,000 | 1.6 | 380.0s | 5800MB |
 
 
 ## Export Data
