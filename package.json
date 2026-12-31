@@ -41,6 +41,7 @@
   "license": "MIT",
   "dependencies": {
     "@ladybugdb/core": "^0.15.3",
+    "@relate/relate": "^1.7.0",
     "chalk": "^5.6.2",
     "commander": "^12.1.0",
     "congraphdb": "^0.2.1",
@@ -53,6 +54,7 @@
   },
   "optionalDependencies": {
     "better-sqlite3": "^11.10.0",
+    "falkordblite": "^1.0.0",
     "kuzu": "^0.5.0"
   },
   "devDependencies": {

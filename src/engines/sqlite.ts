@@ -1,5 +1,8 @@
-import Database from 'better-sqlite3';
+import { createRequire } from 'module';
 import { EngineAdapter, Node, Edge } from '../types.js';
+
+const require = createRequire(import.meta.url);
+let DatabaseCtor: any = null;
 
 /**
  * Better-SQLite3 Engine Adapter
@@ -9,10 +12,13 @@ import { EngineAdapter, Node, Edge } from '../types.js';
  */
 export class SQLiteEngine implements EngineAdapter {
   name = 'sqlite' as const;
-  private db: Database.Database | null = null;
+  private db: any = null;
 
   async connect(): Promise<void> {
-    this.db = new Database(':memory:');
+    if (!DatabaseCtor) {
+      DatabaseCtor = require('better-sqlite3');
+    }
+    this.db = new DatabaseCtor(':memory:');
     this.db.pragma('journal_mode = OFF');
     this.db.pragma('synchronous = OFF');
     this.db.pragma('temp_store = MEMORY');

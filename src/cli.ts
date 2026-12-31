@@ -15,6 +15,10 @@ import { SQLiteEngine } from './engines/sqlite.js';
 import { GraphologyEngine } from './engines/graphology.js';
 import { LevelGraphEngine } from './engines/levelgraph.js';
 import { LadybugEngine } from './engines/ladybug.js';
+import { RelateEngine } from './engines/relate.js';
+import { FalkorDBEngine } from './engines/falkordb.js';
+import { FalkorDBLiteEngine } from './engines/falkordblite.js';
+import { FalkorDBLiteTsEngine } from './engines/falkordblite-ts.js';
 
 // Import v0.1.5 engine adapters (available but not directly used in CLI)
 // import { PersistenceEngineAdapter } from './benchmarks/persistence.js';
@@ -33,7 +37,7 @@ program
 program
   .command('run')
   .description('Run benchmark suite')
-  .option('-e, --engines <engines>', 'Comma-separated list of engines to benchmark', 'congraph,neo4j,kuzu,sqlite,levelgraph,graphology,ladybug')
+  .option('-e, --engines <engines>', 'Comma-separated list of engines to benchmark', 'congraph,neo4j,kuzu,sqlite,levelgraph,graphology,ladybug,relate,falkordb,falkordblite,falkordblite-ts')
   .option('-s, --scale <scale>', 'Data scale: small, medium, or large', 'medium')
   .option('-o, --output <format>', 'Output format: json, csv, or both', 'both')
   .option('-v, --verbose', 'Verbose output', false)
@@ -348,7 +352,19 @@ function parseV021Benchmarks(benchmarks: string, enableV021: boolean): string[] 
 }
 
 function parseEngines(enginesStr: string): EngineType[] {
-  const validEngines: EngineType[] = ['congraph', 'neo4j', 'kuzu', 'sqlite', 'graphology', 'levelgraph', 'ladybug'];
+  const validEngines: EngineType[] = [
+    'congraph',
+    'neo4j',
+    'kuzu',
+    'sqlite',
+    'graphology',
+    'levelgraph',
+    'ladybug',
+    'relate',
+    'falkordb',
+    'falkordblite',
+    'falkordblite-ts',
+  ];
   const requested = enginesStr.split(',').map((e: string) => e.trim().toLowerCase());
 
   return requested.filter(e => validEngines.includes(e as EngineType)) as EngineType[];
@@ -371,6 +387,14 @@ function createEngine(engineName: EngineType, storage: 'memory' | 'file' = 'memo
       return new LevelGraphEngine();
     case 'ladybug':
       return new LadybugEngine();
+    case 'relate':
+      return new RelateEngine();
+    case 'falkordb':
+      return new FalkorDBEngine();
+    case 'falkordblite':
+      return new FalkorDBLiteEngine();
+    case 'falkordblite-ts':
+      return new FalkorDBLiteTsEngine();
     default:
       throw new Error(`Unknown engine: ${engineName}`);
   }

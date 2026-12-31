@@ -42,6 +42,8 @@ export class CongraphEngine implements EngineAdapter {
     }
   }
 
+  private nodeOffsetMap = new Map<string, number>();
+
   async ingestNodes(nodes: Node[]): Promise<number> {
     if (!this.conn) throw new Error('Not connected');
 
@@ -57,27 +59,21 @@ export class CongraphEngine implements EngineAdapter {
       )
     `);
 
-    // Batch insert nodes using FOREACH
-    const batchSize = 1000;
+    this.nodeOffsetMap.clear();
+    const batchSize = 5000;
     for (let i = 0; i < nodes.length; i += batchSize) {
       const batch = nodes.slice(i, i + batchSize);
-
-      // Build UNWIND query for batch insert
-      const nodeValues = batch.map(n =>
-        `{id: '${n.id}', title: '${this.escapeString(n.properties.title || '')}', ` +
-        `category: '${n.properties.category || ''}', ` +
-        `year: ${n.properties.year || 0}, ` +
-        `citationCount: ${n.properties.citationCount || 0}}`
-      ).join(', ');
-
-      await this.conn.query(`
-        UNWIND [${nodeValues}] AS node
-        MERGE (p:Paper {id: node.id})
-        SET p.title = node.title,
-            p.category = node.category,
-            p.year = node.year,
-            p.citationCount = node.citationCount
-      `);
+      const payload = batch.map(n => ({
+        id: n.id,
+        title: n.properties.title || '',
+        category: n.properties.category || '',
+        year: n.properties.year || 0,
+        citationCount: n.properties.citationCount || 0,
+      }));
+      const offsets = await this.conn.batchCreateNodes('Paper', payload);
+      for (let j = 0; j < batch.length; j++) {
+        this.nodeOffsetMap.set(batch[j].id, offsets[j]);
+      }
     }
 
     return nodes.length;
@@ -91,23 +87,20 @@ export class CongraphEngine implements EngineAdapter {
       CREATE REL TABLE IF NOT EXISTS CITES(FROM Paper TO Paper)
     `);
 
-    // Batch insert edges
-    const batchSize = 1000;
+    const batchSize = 5000;
     for (let i = 0; i < edges.length; i += batchSize) {
       const batch = edges.slice(i, i + batchSize);
-
-      // Build UNWIND query for batch insert
-      const edgeValues = batch.map(e =>
-        `{source: '${e.source}', target: '${e.target}', timestamp: ${e.properties?.timestamp || 0}}`
-      ).join(', ');
-
-      await this.conn.query(`
-        UNWIND [${edgeValues}] AS edge
-        MATCH (source:Paper {id: edge.source})
-        MATCH (target:Paper {id: edge.target})
-        MERGE (source)-[r:CITES]->(target)
-        SET r.timestamp = edge.timestamp
-      `);
+      const rels: { from: number; to: number }[] = [];
+      for (const e of batch) {
+        const from = this.nodeOffsetMap.get(e.source) ?? (await this.conn.getNodeOffset('Paper', e.source));
+        const to = this.nodeOffsetMap.get(e.target) ?? (await this.conn.getNodeOffset('Paper', e.target));
+        if (from != null && to != null) {
+          rels.push({ from, to });
+        }
+      }
+      if (rels.length > 0) {
+        await this.conn.batchCreateRelationships('CITES', rels);
+      }
     }
 
     return edges.length;
@@ -118,7 +111,7 @@ export class CongraphEngine implements EngineAdapter {
 
     // Use variable-length path for k-hop traversal
     const result = await this.conn.query(`
-      MATCH path = (start:Paper {id: '${sourceId}')-[:CITES*1..${hops}]->(end:Paper)
+      MATCH path = (start:Paper {id: '${sourceId}'})-[:CITES*1..${hops}]->(end:Paper)
       RETURN DISTINCT end.id
       LIMIT 100000
     `);
@@ -140,30 +133,15 @@ export class CongraphEngine implements EngineAdapter {
 
     const start = performance.now();
 
-    // Add pagerank property if not exists
-    try {
-      await this.conn.query('CALL set_node_property(Paper, pagerank, 0.0)');
-    } catch {
-      // Property may already exist
-    }
-
-    // Initialize all to 1.0
-    await this.conn.query('MATCH (p:Paper) SET p.pagerank = 1.0');
-
-    // Iterative PageRank using Cypher
-    for (let i = 0; i < iterations; i++) {
-      await this.conn.query(`
-        MATCH (p:Paper)
-        SET p.pagerank = 0.15 + 0.85 * COALESCE(
-          (
-            MATCH (p)<-[:CITES]-(prev:Paper)
-            WITH prev, count {(prev)-[:CITES]->()} AS degree
-            RETURN sum(prev.pagerank / degree)
-          ),
-          1.0
-        )
-      `);
-    }
+    this.conn.runAlgorithmSync(
+      'pagerank',
+      JSON.stringify({
+        nodeLabel: 'Paper',
+        relType: 'CITES',
+        dampingFactor: 0.85,
+        maxIterations: iterations,
+      })
+    );
 
     const elapsed = performance.now() - start;
     return Math.round(elapsed);

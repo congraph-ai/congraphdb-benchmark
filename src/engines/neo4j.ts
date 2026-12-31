@@ -48,6 +48,7 @@ export class Neo4jEngine implements EngineAdapter {
   async ingestNodes(nodes: Node[]): Promise<number> {
     const session = this.getSession();
     try {
+      await session.run('CREATE INDEX paper_id_idx IF NOT EXISTS FOR (p:Paper) ON (p.id)');
       // Batch insert using UNWIND for better performance
       const batchSize = 1000;
       for (let i = 0; i < nodes.length; i += batchSize) {

@@ -14,6 +14,25 @@
 
 ---
 
+## 🏅 Leaderboard
+
+**Results from the latest benchmark run**
+
+> 💡 **Tip:** Run `npm run benchmark` to generate fresh results!
+
+| # | Engine | Ver | Scale | ⚡ Ingestion | 🔍 1-hop | 🔍 3-hop | 🔍 5-hop | 🧮 PageRank | 💾 Memory |
+|:-:|:-------|:---:|:-----:|:------------:|:--------:|:--------:|:--------:|:-----------:|:---------:|
+| 1 | **CongraphDB** | `0.2.1` | Small | 9,654/s | 0.26ms | 0.17ms | 0.20ms | 80ms | 123.39MB |
+| 2 | **FalkorDBLite (Py)** | `1.0.0` | Small | 4,740/s | 1.71ms | 1.83ms | 8.52ms | 11ms | 153.17MB |
+| 3 | **FalkorDBLite-TS** | `1.0.0` | Small | 4,697/s | 2.50ms | 2.11ms | 8.38ms | 10ms | 171.32MB |
+| 4 | **Relate** | `1.7.0` | Small | 2,224/s | 0.82ms | 2.94ms | 2.58ms | 474ms | 186.38MB |
+| 5 | **LadybugDB** | `0.15.3` | Small | 141/s | 4.04ms | 20.36ms | 47.21ms | 48ms | 218.13MB |
+| 6 | **Kùzu** | `0.5.0` | Small | 35/s | 31.49ms | 32.04ms | 4.55ms | 35ms | 199.74MB |
+| 7 | **Neo4j (Docker)** | `5.26.35` | Small | 1,029/s | 43.77ms | 34.28ms | 55.92ms | 4,622ms | 215.49MB |
+| 8 | **FalkorDB (Docker)** | `latest` | Small | 5,036/s | 1.59ms | 1.42ms | 8.52ms | 39ms | 191.16MB |
+
+---
+
 ## 📊 Quick Summary
 
 ### Benchmark Metrics
@@ -95,22 +114,21 @@ This benchmark validates CongraphDB's performance advantages as an Embedded Grap
 
 ## 🏆 Competitors
 
-<div align="center">
-
-| Database | Type | Language | Architecture |
-|----------|------|----------|--------------|
-| **[CongraphDB](https://github.com/your-org/congraphdb)** | 🆚 **Target** | TypeScript | Embedded Graph DB |
-| **[Neo4j](https://neo4j.com)** | Industry Standard | Java | Client-Server Graph DB |
-| **[Kùzu](https://kuzudb.com)** | Embedded Graph | C++ | Embedded Graph DB |
-| **[Graphology](https://graphology.github.io)** | In-Memory | JavaScript | Pure-JS Graph Library |
-| **[LevelGraph](https://github.com/levelgraph/levelgraph)** | RDF Store | JavaScript | JS RDF Triple Store |
-| **[Better-SQLite3](https://github.com/WiseLibs/better-sqlite3)** | Relational | C | Embedded SQL Database |
-
-</div>
+| # | Database | Type | Language | Architecture | Benchmarked |
+|:-:|:---------|:-----|:---------|:-------------|:-----------:|
+| 1 | **[CongraphDB](https://github.com/congraph-ai/congraphdb)** | 🆚 **Target** | Rust / TypeScript | Embedded Graph + Vector DB | ✅ |
+| 2 | **[Relate](https://relatedb.ai/)** | Embedded Graph | Rust (C ABI) | Embedded In-Memory Cypher 25 DB | ✅ |
+| 3 | **[FalkorDBLite-TS](https://github.com/FalkorDB/falkordblite-ts)** | Embedded Graph | TypeScript / C | Embedded Valkey + FalkorDB | ✅ |
+| 4 | **[FalkorDBLite](https://github.com/FalkorDB/falkordblite)** | Embedded Graph | Python / C | Embedded Valkey + FalkorDB | ✅ |
+| 5 | **[LadybugDB](https://github.com/LadybugDB/ladybug)** | Embedded Graph | C++ | Embedded Columnar Graph DB | ✅ |
+| 6 | **[Kùzu](https://kuzudb.com)** | Embedded Graph | C++ | Embedded Columnar Graph DB | ✅ |
+| 7 | **[Neo4j (Docker)](https://neo4j.com)** | Client-Server Graph | Java | Client-Server Graph DB (Bolt) | ✅ |
+| 8 | **[FalkorDB (Docker)](https://www.falkordb.com)** | Client-Server Graph | C | Redis/Valkey Graph Module | ✅ |
+| 9 | **[Graphology](https://graphology.github.io)** | In-Memory | JavaScript | Pure-JS Graph Library | ⬜ |
+| 10 | **[LevelGraph](https://github.com/levelgraph/levelgraph)** | RDF Store | JavaScript | JS RDF Triple Store | ⬜ |
+| 11 | **[Better-SQLite3](https://github.com/WiseLibs/better-sqlite3)** | Relational | C | Embedded SQL Database | ⬜ |
 
 ## 🚀 Quick Start
-
-<div align="center">
 
 ```bash
 # Install dependencies
@@ -130,8 +148,6 @@ node dist/cli.js run --engines congraph,neo4j,sqlite
 # View help
 node dist/cli.js run --help
 ```
-
-</div>
 
 ## Environment Setup
 
@@ -167,8 +183,6 @@ npm install kuzu
 
 ## 📈 Results
 
-<div align="center">
-
 ### Interactive Documentation
 
 [![Live Results](https://img.shields.io/badge/📊-Live_Results-blue)](https://congraph-ai.github.io/congraphdb-benchmark/)
@@ -180,8 +194,6 @@ npm install kuzu
 - 🏆 Performance leaderboard
 - ⚖️ Engine comparisons
 - 📅 Historical trends
-
-</div>
 
 ### 🖥️ Local Documentation
 
@@ -203,21 +215,6 @@ Benchmark results are also saved to the `results/` directory:
 - `benchmark-*.json` - Full results in JSON format
 - `benchmark-*.csv` - Summary results in CSV format
 
-### 🏅 Leaderboard
-
-<div align="center">
-
-**Results from the latest benchmark run**
-
-> 💡 **Tip:** Run `npm run benchmark` to generate fresh results!
-
-| Engine | Scale | ⚡ Ingestion | 🔍 1-hop | 🔍 3-hop | 🔍 5-hop | 🧮 PageRank | 💾 Memory |
-|:------:|:-----:|:------------:|:--------:|:--------:|:--------:|:-----------:|:---------:|
-| **CongraphDB** | Small | 45,200/s | 0.4ms | 2.1ms | 8.4ms | 120ms | 115MB |
-| **Neo4j** | Small | 12,800/s | 1.2ms | 5.4ms | 24.1ms | 450ms | 1.2GB |
-| **SQLite** | Small | 8,500/s | 0.8ms | 8.2ms | 45.3ms | 1.8s | 45MB |
-| **Kùzu** | Small | 38,400/s | 0.5ms | 2.5ms | 10.2ms | 180ms | 180MB |
-
 ### 🤖 Vector & Graph RAG Performance (v0.2.1)
 
 Results for 100,000 vectors (1536-dim) on a 16-core workstation:
@@ -232,41 +229,63 @@ Results for 100,000 vectors (1536-dim) on a 16-core workstation:
 
 ## Architecture
 
-```
+```text
 congraphdb-benchmark/
-├── bin/                 # CLI entry point
+├── bin/                            # CLI entry point
 ├── src/
-│   ├── engines/         # Database adapters
-│   │   ├── congraph.ts  # CongraphDB adapter
-│   │   ├── neo4j.ts     # Neo4j adapter
-│   │   ├── kuzu.ts      # Kùzu adapter
-│   │   ├── sqlite.ts    # Better-SQLite3 adapter
-│   │   ├── graphology.ts # Graphology adapter
-│   │   └── levelgraph.ts # LevelGraph adapter
-│   ├── benchmarks/      # v0.1.10 specialized benchmarks
-│   │   ├── api-comparison.ts  # Cypher vs JavaScript API
-│   │   ├── dml-operations.ts  # DML operations tests
-│   │   ├── persistence.ts      # Storage mode tests
-│   │   ├── statistics.ts       # Query statistics overhead
-│   │   ├── vector-search.ts    # HNSW vector search benchmarks (NEW)
-│   │   └── optimizer.ts        # Query optimizer benchmarks (NEW)
+│   ├── cli.ts                      # Benchmark CLI runner
+│   ├── index.ts                    # Package exports
+│   ├── types.ts                    # Core benchmark interfaces
+│   ├── engines/                    # Database adapters
+│   │   ├── congraph.ts             # CongraphDB adapter
+│   │   ├── relate.ts               # Relate (@relate/relate) adapter
+│   │   ├── falkordb.ts             # FalkorDB (Docker/Server) adapter
+│   │   ├── falkordblite.ts         # FalkorDBLite (Python) adapter
+│   │   ├── falkordblite-ts.ts      # FalkorDBLite-TS (Node.js) adapter
+│   │   ├── ladybug.ts              # LadybugDB (@ladybugdb/core) adapter
+│   │   ├── kuzu.ts                 # Kùzu adapter
+│   │   ├── neo4j.ts                # Neo4j adapter
+│   │   ├── sqlite.ts               # Better-SQLite3 adapter
+│   │   ├── graphology.ts           # Graphology adapter
+│   │   └── levelgraph.ts           # LevelGraph adapter
+│   ├── benchmarks/                 # Specialized benchmark suites
+│   │   ├── api-comparison.ts       # Cypher vs JavaScript API
+│   │   ├── dml-operations.ts       # DML operations tests
+│   │   ├── graph-rag.ts            # Graph RAG benchmarks (v0.2.1)
+│   │   ├── occ-concurrency.ts      # OCC concurrency tests
+│   │   ├── optimizer.ts            # Query optimizer benchmarks
+│   │   ├── persistence.ts          # Storage mode tests
+│   │   ├── schema-api.ts           # Schema API benchmarks
+│   │   ├── statistics.ts           # Query statistics overhead
+│   │   ├── vector-search.ts        # HNSW vector search benchmarks
+│   │   └── algorithms/             # Centrality, community, analytics, traversal
 │   ├── core/
-│   │   ├── suite.ts     # Test suite executor
-│   │   └── recorder.ts  # Metrics & export
-│   └── data/
-│       └── academic.ts  # Synthetic data generator
-├── docs/                # Interactive documentation
-│   ├── index.md         # Landing page
-│   ├── results/         # Results pages with charts
-│   ├── engines/         # Engine comparisons
-│   └── methodology/     # Testing methodology
-├── data/                # Benchmark data for docs
-│   ├── latest.json      # Latest results
-│   └── history.json     # Historical trends
-├── results/             # Benchmark output
-├── scripts/             # Documentation generation
-├── overrides/           # Custom styles/charts
-└── .github/workflows/   # CI automation
+│   │   ├── suite.ts                # Test suite executor
+│   │   └── recorder.ts             # Metrics & JSON/CSV export
+│   ├── data/
+│   │   └── academic.ts             # Synthetic academic citation generator
+│   └── utils/
+│       ├── napi-helpers.ts         # N-API error helpers
+│       └── worker-bridge.ts        # JSON-RPC stdio bridge for out-of-process/WSL engines
+├── scripts/                        # Documentation & worker scripts
+│   ├── workers/
+│   │   ├── falkordblite_worker.py  # Python FalkorDBLite worker
+│   │   └── falkordblite_ts_worker.mjs # Node.js FalkorDBLite-TS worker
+│   ├── build-site.js               # Build static docs site
+│   ├── copy-data.js                # Copy benchmark data to docs
+│   ├── generate-charts.js          # Generate chart assets
+│   ├── generate-results.js         # Generate docs results pages
+│   └── run-and-update.js           # Run benchmarks and update docs data
+├── docs/                           # Interactive documentation
+│   ├── index.md                    # Landing page
+│   ├── results/                    # Results pages with charts
+│   ├── engines/                    # Engine comparisons
+│   └── methodology/                # Testing methodology
+├── data/                           # Benchmark data for docs
+│   ├── latest.json                 # Latest results
+│   └── history.json                # Historical trends
+├── results/                        # Raw JSON/CSV benchmark output
+└── .github/workflows/              # CI automation
 ```
 
 ## Data Generation

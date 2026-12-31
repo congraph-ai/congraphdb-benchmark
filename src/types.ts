@@ -2,7 +2,20 @@
 
 export type DataScale = 'small' | 'medium' | 'large';
 
-export type EngineType = 'congraph' | 'neo4j' | 'kuzu' | 'sqlite' | 'graphology' | 'levelgraph' | 'congraph-persistence' | 'congraph-stats' | 'ladybug';
+export type EngineType =
+  | 'congraph'
+  | 'neo4j'
+  | 'kuzu'
+  | 'sqlite'
+  | 'graphology'
+  | 'levelgraph'
+  | 'congraph-persistence'
+  | 'congraph-stats'
+  | 'ladybug'
+  | 'relate'
+  | 'falkordb'
+  | 'falkordblite'
+  | 'falkordblite-ts';
 
 export type APIType = 'cypher' | 'javascript' | 'both';
 

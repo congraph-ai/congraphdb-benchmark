@@ -55,11 +55,19 @@ export class KuzuEngine implements EngineAdapter {
 
   async disconnect(): Promise<void> {
     if (this.conn) {
-      await this.conn.close();
+      try {
+        await this.conn.close();
+      } catch {
+        // ignore close errors
+      }
       this.conn = null;
     }
     if (this.db) {
-      this.db.close();
+      try {
+        await this.db.close();
+      } catch {
+        // ignore close errors
+      }
       this.db = null;
     }
   }
@@ -126,7 +134,7 @@ export class KuzuEngine implements EngineAdapter {
         );
       }
 
-      await this.conn.query(matchCreates.join(' '));
+      await this.conn.query(matchCreates.join('; '));
     }
 
     return edges.length;
@@ -137,8 +145,8 @@ export class KuzuEngine implements EngineAdapter {
 
     // Use variable-length path for k-hop traversal
     const result = await this.conn.query(`
-      MATCH (start:Paper {id: '${sourceId}'})-[:CITES*1..${hops}]->(end:Paper)
-      RETURN COUNT(DISTINCT end) AS count
+      MATCH (start:Paper {id: '${sourceId}'})-[:CITES*1..${hops}]->(dst:Paper)
+      RETURN COUNT(DISTINCT dst) AS count
     `);
 
     const hasNext = await result.hasNext();
